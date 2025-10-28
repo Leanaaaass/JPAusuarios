@@ -1,10 +1,10 @@
 package main.java;
 
 import model.UsuarioAdministrativo;
+import model.Departamento;
 import service.IDAO;
 import service.ImpIDAO;
 
-import java.time.LocalDate;
 import java.util.List;
 
 public class Main {
@@ -13,12 +13,27 @@ public class Main {
 
     public static void main(String[] args) {
 
-        UsuarioAdministrativo u= new UsuarioAdministrativo();
-        u.setNombre("Juan");
-        u.setApellido("Perez");
+
+        Departamento deptocontabilidad = new Departamento("Contabilidad");
+        Departamento deptorecursosHumanos = new Departamento("Recursos Humanos");
+
+        dao.insert(deptocontabilidad);
+        dao.insert(deptorecursosHumanos);
+
+        UsuarioAdministrativo u = new UsuarioAdministrativo();
+        u.setNombre("Leana");
+        u.setApellido("Cruz");
         u.setActivo(false);
+        u.setDepartamento(deptocontabilidad);
+
         dao.insert(u);
+
         List<UsuarioAdministrativo> lista = dao.getAll("UsuarioAdministrativo.findAll", UsuarioAdministrativo.class);
-        lista.forEach(System.out::println);
+        if (lista != null) {
+            lista.forEach(System.out::println);
+        } else {
+            System.out.println("No se encontraron usuarios.");
+        }
+
     }
 }

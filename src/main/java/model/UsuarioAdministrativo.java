@@ -25,40 +25,49 @@ public class UsuarioAdministrativo {
     @Column(name = "activo", nullable = false)
     private Boolean activo = true;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "departamento_id", nullable = true)
+    private Departamento departamento;
+
+
+    public UsuarioAdministrativo() {
+    }
+
+
     public Integer getId() {
         return id;
     }
-
     public void setId(Integer id) {
         this.id = id;
     }
-
     public String getNombre() {
         return nombre;
     }
-
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
-
     public String getApellido() {
         return apellido;
     }
-
     public void setApellido(String apellido) {
         this.apellido = apellido;
     }
-
     public Boolean getActivo() {
         return activo;
     }
-
     public void setActivo(Boolean activo) {
-        // Lógica de comprobación: si estaba activo y se está cambiando a inactivo
-        if (this.activo != null && this.activo && !activo) {
+        if (this.activo != null && this.activo && !activo && this.id != null) {
             System.out.println("**Alerta:** El usuario con ID " + this.id + " (" + this.nombre + " " + this.apellido + ") ha sido DESACTIVADO.");
         }
         this.activo = activo;
+    }
+
+    public Departamento getDepartamento() {
+        return departamento;
+    }
+
+    public void setDepartamento(Departamento departamento) {
+        this.departamento = departamento;
     }
 
     @Override
@@ -68,6 +77,7 @@ public class UsuarioAdministrativo {
                 ", nombre='" + nombre + '\'' +
                 ", apellido='" + apellido + '\'' +
                 ", activo=" + activo +
+                ", departamento=" + departamento +
                 '}';
     }
 }
